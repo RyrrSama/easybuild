@@ -1,0 +1,34 @@
+easyblock = 'ConfigOpts'
+
+name = 'OpenSSL'
+version = '1.1.1k'
+homepage = 'https://www.openssl.org/'
+description = 'Cryptography and SSL/TLS library'
+
+toolchain = {'name': 'GCCcore', 'version': '11.2.0'}
+
+sources = ['https://www.openssl.org/source/openssl-%(version)s.tar.gz']
+checksums = ['892a0875b9872acd4d3f36d1c9a9bf5f92876ae9f46652492c629ba37271be89']
+
+builddeps = []
+
+# OpenSSL uses its own configure, not GNU autotools
+configopts = '--prefix=%(installdir)s shared --openssldir=%(installdir)s/etc/ssl'
+
+# Override the standard make target
+buildopts = ''
+
+# sanity checks
+sanity_check_paths = {
+    'files': ['bin/openssl', 'lib/libssl.so', 'lib/libcrypto.so'],
+    'dirs': ['include/openssl', 'etc/ssl'],
+}
+
+sanity_check_commands = [
+    'openssl version',
+    'openssl ciphers > /dev/null',
+]
+
+modextravars = {
+    'OPENSSL_DIR': '%(installdir)s',
+}

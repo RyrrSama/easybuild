@@ -1,0 +1,26 @@
+easyblock = 'PythonPackage'
+
+name = 'numpy'
+version = '1.21.3'
+homepage = 'https://numpy.org/'
+description = 'NumPy: array computing with Python'
+
+toolchain = {'name': 'GCCcore', 'version': '11.2.0'}
+
+dependencies = [
+    ('Python', '3.9.6'),
+]
+
+# Download from PyPI
+sources = [PYPI_SOURCE]
+
+sanity_check_paths = {
+    'files': ['lib/python%(pyver)s/site-packages/numpy/__init__.py'],
+    'dirs': [],
+}
+
+sanity_check_commands = [
+    'python -c "import numpy; print(numpy.__version__)"',
+]
+
+use_pip = True

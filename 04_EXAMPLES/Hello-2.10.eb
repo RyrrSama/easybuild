@@ -1,0 +1,24 @@
+easyblock = 'ConfigOpts'
+
+name = 'Hello'
+version = '2.10'
+homepage = 'https://www.gnu.org/software/hello/'
+description = 'Hello, a simple greeting program from GNU'
+
+toolchain = {'name': 'GCCcore', 'version': '11.2.0'}
+
+sources = ['https://ftp.gnu.org/gnu/hello/hello-%(version)s.tar.gz']
+checksums = ['31e066137a962676e89f69d1b65382de95a7ef7f]
+
+# Standard GNU Autotools
+configopts = '--prefix=%(installdir)s'
+
+sanity_check_paths = {
+    'files': ['bin/hello'],
+    'dirs': ['share/man'],
+}
+
+sanity_check_commands = [
+    'hello --version',
+    'hello | grep -i hello',
+]

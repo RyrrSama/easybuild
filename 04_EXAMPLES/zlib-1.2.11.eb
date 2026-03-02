@@ -1,0 +1,26 @@
+easyblock = 'CMakeMake'
+
+name = 'zlib'
+version = '1.2.11'
+homepage = 'http://www.zlib.net/'
+description = 'zlib is a software library used for data compression'
+
+toolchain = {'name': 'GCCcore', 'version': '11.2.0'}
+
+sources = ['http://sourceforge.net/projects/libpng/files/zlib/%(version)s/zlib-%(version)s.tar.gz']
+checksums = ['c3e5e9fdd5fc1ef4b333d478d6ffcad706f45ea5cc180978d8ec2f108b28e93f']
+
+# zlib uses CMake
+builddirs = [('', '')]
+
+# Basic CMake configuration
+configopts = '-DCMAKE_BUILD_TYPE=Release'
+
+sanity_check_paths = {
+    'files': ['lib/libz.a', 'include/zlib.h'],
+    'dirs': ['lib', 'include'],
+}
+
+sanity_check_commands = [
+    'pkg-config --modversion zlib',
+]
